@@ -1,6 +1,6 @@
 const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],shuf=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 let t=0,fx=[],shake=0,score=0,combo=0,G=0,S={},hits=[],drag=null,lock=0,gen=0,ptr={a:0,y:0,down:0},L=[],POOL=[],D=0,run=null,screen='';
-const K=w=>w.en.toLowerCase().replace(/[^a-z]/g,'');
+const K=w=>w.en.split('/')[0].toLowerCase().replace(/[^a-z]/g,'');
 const EMO={apple:'🍎',banana:'🍌',book:'📘',moon:'🌙',sun:'☀️',river:'🏞️',lamp:'💡',fox:'🦊',cat:'🐱',dog:'🐶',cloud:'☁️',star:'⭐',cake:'🍰',fish:'🐟',bird:'🐦',car:'🚗',bus:'🚌',train:'🚆',house:'🏠',school:'🏫',tree:'🌳',flower:'🌸',water:'💧',pen:'🖊️',phone:'📱'};
 const IMG={};function image(w){if(!w.img)return null;let i=IMG[w.img];if(!i){i=IMG[w.img]=new Image();i.src=w.img}return i.complete&&i.naturalWidth?i:null}
 function pic(w,a,y,s){const i=image(w);if(i){const k=Math.min(s/i.naturalWidth,s/i.naturalHeight),iw=i.naturalWidth*k,ih=i.naturalHeight*k;x.save();x.beginPath();x.roundRect(a-iw/2,y-ih/2,iw,ih,10);x.clip();x.drawImage(i,a-iw/2,y-ih/2,iw,ih);x.restore()}else{const e=EMO[w.en.toLowerCase()];e?text(e,a,y,s*.75,'#000'):text(w.vi,a,y,Math.max(13,s*.2),'#31204a',s)}}
